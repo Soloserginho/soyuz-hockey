@@ -1,0 +1,923 @@
+﻿<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07080a">
+  <meta name="description" content="СОЮЗ HOCKEY — магазин хоккейной экипировки. Коньки, клюшки, защита и аксессуары для профессионалов, юниоров и команд. Подбор размера, опт и тендеры.">
+  <title>СОЮЗ HOCKEY — экипировка, которая играет за тебя</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('soyuz-theme');
+        var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div class="page-noise" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <div class="topbar__track">
+      <div class="topbar__group">
+        <span><i class="dot"></i>Бесплатная доставка от 15 000 ₽</span>
+        <span><i class="dot"></i>Примерка перед покупкой</span>
+        <span><i class="dot"></i>Опт и тендеры для команд</span>
+        <span><i class="dot"></i>Гарантия 3 года</span>
+      </div>
+      <div class="topbar__group" aria-hidden="true">
+        <span><i class="dot"></i>Бесплатная доставка от 15 000 ₽</span>
+        <span><i class="dot"></i>Примерка перед покупкой</span>
+        <span><i class="dot"></i>Опт и тендеры для команд</span>
+        <span><i class="dot"></i>Гарантия 3 года</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="SOYUZ BC — на главную">
+        <img class="logo__img" src="assets/logo-soyuz.svg" alt="" width="477" height="128">
+      </a>
+
+      <nav class="nav" aria-label="Главное меню">
+        <div class="nav__item nav__item--mega">
+          <button class="nav__link nav__link--btn" type="button" aria-expanded="false">
+            Каталог
+            <svg class="icon icon--xs" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </button>
+          <div class="mega">
+            <div class="mega__grid">
+              <div class="mega__col">
+                <span class="mega__label">Экипировка</span>
+                <a href="#new" data-jump="skates"><span>Коньки</span><em>3 модели</em></a>
+                <a href="#new" data-jump="sticks"><span>Клюшки</span><em>3 модели</em></a>
+                <a href="#new" data-jump="protection"><span>Защита</span><em>5 моделей</em></a>
+                <a href="#new" data-jump="helmets"><span>Шлемы</span><em>2 модели</em></a>
+              </div>
+              <div class="mega__col">
+                <span class="mega__label">Ещё</span>
+                <a href="#new" data-jump="accessories"><span>Аксессуары</span><em>5 товаров</em></a>
+                <a href="#size"><span>Подбор размера</span><em>гид</em></a>
+                <a href="#team"><span>Командам и школам</span><em>опт / тендер</em></a>
+                <a href="#journal"><span>Журнал</span><em>статьи</em></a>
+              </div>
+              <a class="mega__feature" href="#bbs-sp">
+                <span class="mega__feature-stage">
+                  <img src="assets/products/skate-bbs-sp.jpg" alt="Коньки СОЮЗ BBS SP" loading="lazy">
+                </span>
+                <span class="mega__feature-meta"><em>Флагман · 2026/27</em><strong>BBS SP</strong><span>57 900 ₽</span></span>
+              </a>
+            </div>
+            <div class="mega__foot">
+              <span>Создано для льда. Проверено профессионалами.</span>
+              <a href="#new">Смотреть всю коллекцию <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+            </div>
+          </div>
+        </div>
+        <a class="nav__link" href="#new">Новинки</a>
+        <a class="nav__link" href="#audience">Командам</a>
+        <a class="nav__link" href="#size">Подбор размера</a>
+        <a class="nav__link" href="#journal">Журнал</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="searchBtn" type="button" aria-label="Поиск">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        </button>
+        <button class="icon-btn theme-toggle" id="themeBtn" type="button" aria-label="Переключить тему">
+          <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+        </button>
+        <button class="icon-btn header__wish" id="wishBtn" type="button" aria-label="Избранное, товаров: 0">
+          <svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg>
+          <span class="count" id="wishCount">0</span>
+        </button>
+        <button class="icon-btn header__cart" id="cartBtn" type="button" aria-label="Корзина, товаров: 0">
+          <svg class="icon" aria-hidden="true"><use href="#i-bag"></use></svg>
+          <span class="count" id="cartCount">0</span>
+        </button>
+        <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="orb orb--red"></span>
+        <span class="orb orb--steel"></span>
+        <span class="hero__grid"></span>
+        <span class="hero__beam"></span>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <div class="hero__eyebrow">
+            <span class="pulse"></span>
+            Коллекция 2026/27 · уже на льду
+          </div>
+          <h1 class="hero__title">
+            <span class="line"><span class="outline">ИГРАЙ</span></span>
+            <span class="line"><span>НА СВОЁМ</span></span>
+            <span class="line"><span class="grad">УРОВНЕ</span></span>
+          </h1>
+          <p class="hero__lead">Коньки, клюшки и защита СОЮЗ — для тех, кто выходит на лёд не ради участия. Проверено игроками КХЛ и ВХЛ.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#new">
+              Выбрать экипировку
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+            <a class="btn btn--ghost" href="#size">
+              <svg class="icon" aria-hidden="true"><use href="#i-ruler"></use></svg>
+              Подобрать размер
+            </a>
+          </div>
+          <div class="hero__micro">
+            <span><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"></use></svg>Бесплатная доставка от 15 000 ₽</span>
+            <span><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"></use></svg>Возврат 30 дней</span>
+          </div>
+          <div class="hero__stats">
+            <div class="stat">
+              <strong><span data-count="980">0</span> г</strong>
+              <span>вес флагманских коньков</span>
+            </div>
+            <div class="stat">
+              <strong><span data-count="3">0</span> года</strong>
+              <span>гарантия на экипировку</span>
+            </div>
+            <div class="stat">
+              <strong>КХЛ / ВХЛ</strong>
+              <span>выбор профессионалов</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual" id="heroVisual">
+          <span class="hero__ring" aria-hidden="true"></span>
+          <span class="hero__word" aria-hidden="true">SOYUZ</span>
+          <div class="hero__panel" data-tilt>
+            <div class="hero__panel-top">
+              <span>BBS SP</span>
+              <span class="hero__panel-tag">PRO SKATE</span>
+            </div>
+            <img src="assets/products/skate-bbs-sp.jpg" alt="Флагманские коньки СОЮЗ BBS SP" width="1200" height="1200">
+            <div class="hero__panel-bottom">
+              <span>SOYUZ LAB · 001</span>
+              <span>980 г</span>
+            </div>
+          </div>
+
+          <div class="hero-card hero-card--spec">
+            <span class="hero-card__dot"></span>
+            <div><span>PRO SERIES</span><strong>BBS SP</strong></div>
+          </div>
+
+          <div class="hero-card hero-card--price">
+            <div><span>Флагман коллекции</span><strong>57 900 ₽</strong></div>
+            <button class="hero-card__buy" type="button" data-add="skate-bbs-sp" aria-label="Добавить коньки BBS SP в корзину">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </button>
+          </div>
+
+          <div class="hero__stamp" aria-hidden="true">
+            <svg viewBox="0 0 140 140" class="stamp__svg">
+              <defs><path id="stampPath" d="M70,70 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"></path></defs>
+              <text><textPath href="#stampPath">SOYUZ BC · PRO HOCKEY · SINCE 2023 · </textPath></text>
+            </svg>
+            <span class="stamp__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero__foot">
+        <span class="hero__scroll"><i></i>Листай — дальше твоя игра</span>
+        <span class="hero__loc">Москва · 73-й км МКАД</span>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Проверено на льду <i>✦</i> КХЛ и ВХЛ <i>✦</i> Создано для игры <i>✦</i> СОЮЗ BC <i>✦</i> 2026/27 <i>✦</i></span>
+        <span>Проверено на льду <i>✦</i> КХЛ и ВХЛ <i>✦</i> Создано для игры <i>✦</i> СОЮЗ BC <i>✦</i> 2026/27 <i>✦</i></span>
+      </div>
+    </div>
+    <section class="section categories" id="catalog">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow"><span>01</span> Каталог</div>
+          <div class="section-head__row">
+            <h2>ВЫБЕРИ<br><span class="outline">СВОЮ ИГРУ</span></h2>
+            <p>Каждая деталь работает на результат. Собери экипировку под свой уровень — от первого выхода на лёд до решающего матча.</p>
+          </div>
+        </div>
+
+        <div class="categories-grid">
+          <a class="cat-card cat-card--skates reveal" href="#new" data-jump="skates">
+            <span class="cat-card__stage">
+              <img src="assets/products/skate-bbs-sp.jpg" alt="Хоккейные коньки СОЮЗ" loading="lazy">
+              <span class="cat-card__tag">PRO / ELITE</span>
+            </span>
+            <span class="cat-card__body">
+              <span class="cat-card__num">01</span>
+              <span class="cat-card__text"><strong>Коньки</strong><em>Скорость начинается с посадки</em></span>
+              <span class="cat-card__count">3 модели</span>
+              <span class="cat-card__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            </span>
+          </a>
+
+          <a class="cat-card cat-card--sticks reveal" href="#new" data-jump="sticks">
+            <span class="cat-card__stage">
+              <img src="assets/products/stick-hitch-2x.jpg" alt="Хоккейные клюшки СОЮЗ" loading="lazy">
+            </span>
+            <span class="cat-card__body">
+              <span class="cat-card__num">02</span>
+              <span class="cat-card__text"><strong>Клюшки</strong><em>Бросок, который меняет счёт</em></span>
+              <span class="cat-card__count">3 модели</span>
+              <span class="cat-card__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            </span>
+          </a>
+
+          <a class="cat-card cat-card--protection reveal" href="#new" data-jump="protection">
+            <span class="cat-card__stage">
+              <img src="assets/products/chest-bbs1.jpg" alt="Защитная экипировка СОЮЗ" loading="lazy">
+            </span>
+            <span class="cat-card__body">
+              <span class="cat-card__num">03</span>
+              <span class="cat-card__text"><strong>Защита</strong><em>Уверенность в каждом столкновении</em></span>
+              <span class="cat-card__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            </span>
+          </a>
+
+          <a class="cat-card cat-card--helmets reveal" href="#new" data-jump="helmets">
+            <span class="cat-card__stage">
+              <img src="assets/products/helmet-bbs-sp.jpg" alt="Хоккейные шлемы СОЮЗ" loading="lazy">
+            </span>
+            <span class="cat-card__body">
+              <span class="cat-card__num">04</span>
+              <span class="cat-card__text"><strong>Шлемы</strong><em>Голова — не место для риска</em></span>
+              <span class="cat-card__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            </span>
+          </a>
+
+          <a class="cat-card cat-card--wide reveal" href="#new" data-jump="accessories">
+            <span class="cat-card__stage">
+              <img src="assets/products/bag-bbs1.jpg" alt="Аксессуары для хоккея СОЮЗ" loading="lazy">
+            </span>
+            <span class="cat-card__body">
+              <span class="cat-card__num">05</span>
+              <span class="cat-card__text"><strong>Аксессуары</strong><em>Лезвия, шнурки, тэйпы, баулы и шайбы. Детали решают.</em></span>
+              <span class="cat-card__count">5 товаров</span>
+              <span class="cat-card__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section products" id="new">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow"><span>02</span> Новая коллекция</div>
+          <div class="section-head__row">
+            <h2>ЭКИПИРОВКА,<br><span class="accent">КОТОРАЯ ИГРАЕТ</span></h2>
+            <p>Технологии, которые доказывают себя не в описании, а в третьем периоде. Выбирай модель своего уровня.</p>
+          </div>
+        </div>
+
+        <div class="product-toolbar reveal">
+          <div class="tabs" id="productTabs" role="tablist" aria-label="Категории товаров">
+            <button class="tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">Все</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-filter="skates">Коньки</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-filter="sticks">Клюшки</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-filter="protection">Защита</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-filter="helmets">Шлемы</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-filter="accessories">Аксессуары</button>
+          </div>
+          <div class="product-toolbar__right">
+            <span class="product-count" id="productCount">12 товаров</span>
+            <label class="sort">
+              <span class="sr-only">Сортировка</span>
+              <select id="sortSelect">
+                <option value="popular">По популярности</option>
+                <option value="cheap">Сначала дешёвые</option>
+                <option value="expensive">Сначала дорогие</option>
+              </select>
+              <svg class="icon icon--xs" aria-hidden="true"><use href="#i-chevron"></use></svg>
+            </label>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid" aria-live="polite"></div>
+        <div class="products__more">
+          <button class="btn btn--ghost" id="loadMore" type="button">Показать ещё <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section spotlight" id="bbs-sp">
+      <div class="container">
+        <div class="spotlight__panel reveal">
+          <span class="spotlight__ghost" aria-hidden="true">BBS SP</span>
+          <div class="spotlight__media">
+            <div class="spotlight__stage">
+              <span class="spotlight__label">SOYUZ LAB / 001</span>
+              <span class="spotlight__badge">PRO</span>
+              <img id="spotlightImage" src="assets/products/skate-bbs-sp.jpg" alt="Коньки СОЮЗ BBS SP — флагманская модель" loading="lazy">
+            </div>
+            <div class="spotlight__thumbs" aria-label="Галерея BBS SP">
+              <button class="is-active" type="button" data-gal="assets/products/skate-bbs-sp.jpg" aria-label="Вид 1"><img src="assets/products/skate-bbs-sp.jpg" alt="" loading="lazy"></button>
+              <button type="button" data-gal="assets/products/skate-bbs-sp-2.jpg" aria-label="Вид 2"><img src="assets/products/skate-bbs-sp-2.jpg" alt="" loading="lazy"></button>
+              <button type="button" data-gal="assets/products/skate-bbs-sp-3.jpg" aria-label="Вид 3"><img src="assets/products/skate-bbs-sp-3.jpg" alt="" loading="lazy"></button>
+              <button type="button" data-gal="assets/products/skate-bbs-sp-4.jpg" aria-label="Вид 4"><img src="assets/products/skate-bbs-sp-4.jpg" alt="" loading="lazy"></button>
+            </div>
+          </div>
+
+          <div class="spotlight__content">
+            <div class="eyebrow"><span>03</span> Флагман</div>
+            <h2 class="spotlight__title">BBS SP</h2>
+            <p class="spotlight__sub">Топовая модель 2026 года. Ботинок из UHMWPEF с карбоновым волокном, термоформовка, съёмный язык и премиальные лезвия СОЮЗ BC в комплекте.</p>
+
+            <div class="spotlight__tabs" role="tablist" aria-label="Информация о модели">
+              <button class="is-active" type="button" role="tab" aria-selected="true" data-spot="tech">Технологии</button>
+              <button type="button" role="tab" aria-selected="false" data-spot="specs">Характеристики</button>
+              <button type="button" role="tab" aria-selected="false" data-spot="sizes">Размеры</button>
+            </div>
+
+            <div class="spotlight__tab is-active" data-spot-panel="tech">
+              <ul class="feature-list">
+                <li><span>01</span><div><strong>UHMWPEF + карбон</strong><p>Исключительная жёсткость и поддержка стопы без лишнего веса.</p></div></li>
+                <li><span>02</span><div><strong>Термоформовка за 3 минуты</strong><p>Посадка по контуру стопы при 70–80 °C. Индивидуальный комфорт.</p></div></li>
+                <li><span>03</span><div><strong>AntiWBS + Memory Foam</strong><p>Отвод влаги, сухость и защита от мозолей на длинных сменах.</p></div></li>
+                <li><span>04</span><div><strong>Съёмный язык и стаканы</strong><p>Настройка жёсткости под себя и быстрая замена лезвий.</p></div></li>
+              </ul>
+            </div>
+            <div class="spotlight__tab" data-spot-panel="specs">
+              <dl class="spec-table">
+                <div><dt>Уровень</dt><dd>PRO / TOP</dd></div>
+                <div><dt>Вес</dt><dd>~ 980 г</dd></div>
+                <div><dt>Материал</dt><dd>UHMWPEF + карбон</dd></div>
+                <div><dt>Технологии</dt><dd>AntiWBS, UPE-SW120, Memory Foam</dd></div>
+                <div><dt>Возрастная группа</dt><dd>SR / взрослый</dd></div>
+                <div><dt>Размерный ряд</dt><dd>7–11,5 · Fit 1–3</dd></div>
+                <div><dt>Лезвия</dt><dd>SOYUZ BC PRO в комплекте</dd></div>
+              </dl>
+            </div>
+            <div class="spotlight__tab" data-spot-panel="sizes">
+              <p class="spotlight__hint">Полнота: Fit 1 — узкая, Fit 2 — стандартная, Fit 3 — широкая. Не уверены — напишите, поможем.</p>
+              <div class="size-chips">
+                <span>7</span><span>7,5</span><span>8</span><span>8,5</span><span>9</span><span>9,5</span><span>10</span><span>10,5</span><span>11</span><span>11,5</span>
+                <span class="size-chips__fit">Fit 1 / 2 / 3</span>
+              </div>
+              <a class="link-arrow" href="#size">Открыть гид по размеру <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+            </div>
+
+            <div class="spotlight__buy">
+              <div class="spotlight__price"><span>Цена</span><strong>57 900 ₽</strong></div>
+              <button class="btn btn--primary" type="button" data-add="skate-bbs-sp">В корзину <svg class="icon" aria-hidden="true"><use href="#i-bag"></use></svg></button>
+              <button class="spotlight__heart" type="button" data-wish="skate-bbs-sp" aria-label="Добавить BBS SP в избранное"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section tech" id="tech">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow"><span>04</span> Технологии</div>
+          <div class="section-head__row">
+            <h2>НЕ МАРКЕТИНГ<br><span class="outline">ИНЖЕНЕРИЯ</span></h2>
+            <p>Каждая технология СОЮЗ — это ответ на конкретную задачу хоккеиста. Ничего лишнего. Всё на льду.</p>
+          </div>
+        </div>
+
+        <div class="tech-grid">
+          <article class="tech-card reveal">
+            <span class="tech-card__num">01</span>
+            <span class="tech-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-carbon"></use></svg></span>
+            <h3>UHMWPEF + карбон</h3>
+            <p>Композитный ботинок держит форму и отдаёт энергию в каждом шаге.</p>
+            <span class="tech-card__tag">BBS SP</span>
+          </article>
+          <article class="tech-card reveal">
+            <span class="tech-card__num">02</span>
+            <span class="tech-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-thermo"></use></svg></span>
+            <h3>Термоформовка</h3>
+            <p>3 минуты при 70–80 °C — и конёк садится по твоей стопе.</p>
+            <span class="tech-card__tag">FIT PERSONAL</span>
+          </article>
+          <article class="tech-card reveal">
+            <span class="tech-card__num">03</span>
+            <span class="tech-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-drop"></use></svg></span>
+            <h3>AntiWBS</h3>
+            <p>Влагоотводящая подкладка сохраняет ноги сухими, а коньки лёгкими.</p>
+            <span class="tech-card__tag">DRY / LIGHT</span>
+          </article>
+          <article class="tech-card reveal">
+            <span class="tech-card__num">04</span>
+            <span class="tech-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-memory"></use></svg></span>
+            <h3>Memory Foam</h3>
+            <p>Пена с эффектом памяти подстраивается под контур и убирает точки давления.</p>
+            <span class="tech-card__tag">ZERO PAIN</span>
+          </article>
+          <article class="tech-card reveal">
+            <span class="tech-card__num">05</span>
+            <span class="tech-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+            <h3>Сегментная защита</h3>
+            <p>Подвижные пластины закрывают зоны риска, не сковывая движение.</p>
+            <span class="tech-card__tag">PROTECTION</span>
+          </article>
+          <article class="tech-card reveal">
+            <span class="tech-card__num">06</span>
+            <span class="tech-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg></span>
+            <h3>Быстрая замена</h3>
+            <p>Стаканы СОЮЗ BC позволяют сменить лезвие за секунды — даже между сменами.</p>
+            <span class="tech-card__tag">QUICK RELEASE</span>
+          </article>
+        </div>
+
+        <div class="tech-band reveal">
+          <div><strong><span data-count="980">0</span> г</strong><span>вес BBS SP</span></div>
+          <div><strong><span data-count="3">0</span> мин</strong><span>термоформовка</span></div>
+          <div><strong><span data-count="18">0</span>K</strong><span>карбон в клюшках</span></div>
+          <div><strong><span data-count="30">0</span> дней</strong><span>на возврат</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section audience" id="audience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow"><span>05</span> Твой уровень</div>
+          <div class="section-head__row">
+            <h2>ДЛЯ КОГО<br><span class="accent">ЭТА ИГРА</span></h2>
+            <p>Профи, юниоры, родители и целые клубы. У каждого своя дистанция — и своя экипировка.</p>
+          </div>
+        </div>
+
+        <div class="audience-grid">
+          <article class="aud-card reveal">
+            <span class="aud-card__num" aria-hidden="true">01</span>
+            <span class="aud-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg></span>
+            <div>
+              <span class="aud-card__label">PRO / ELITE</span>
+              <h3>Профессионалам</h3>
+              <p>Максимальная отдача, предсказуемость и ресурс на весь сезон. Экипировка, которую выбирают игроки КХЛ и ВХЛ.</p>
+            </div>
+            <a class="link-arrow" href="#new" data-jump="skates">Смотреть PRO-линейку <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          </article>
+
+          <article class="aud-card reveal">
+            <span class="aud-card__num" aria-hidden="true">02</span>
+            <span class="aud-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg></span>
+            <div>
+              <span class="aud-card__label">JUNIOR / YOUTH</span>
+              <h3>Юниорам и детям</h3>
+              <p>Правильная посадка с первого дня, защита на каждом шаге и запас роста. Поможем родителям не переплатить.</p>
+            </div>
+            <a class="link-arrow" href="#size">Подобрать комплект <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          </article>
+
+          <article class="aud-card reveal">
+            <span class="aud-card__num" aria-hidden="true">03</span>
+            <span class="aud-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-team"></use></svg></span>
+            <div>
+              <span class="aud-card__label">CLUB / TEAM</span>
+              <h3>Командам и школам</h3>
+              <p>Опт от 10 комплектов, брендирование, тендерная документация и персональный менеджер.</p>
+            </div>
+            <a class="link-arrow" href="#team">Запросить КП <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section team" id="team">
+      <div class="container">
+        <div class="team__panel reveal">
+          <span class="team__glow" aria-hidden="true"></span>
+          <div class="team__content">
+            <div class="eyebrow eyebrow--light"><span>06</span> Клубам и школам</div>
+            <h2>СОБЕРИ КОМАНДУ<br><span class="accent">МЫ ВОЗЬМЁМ ЗАКУПКИ НА СЕБЯ</span></h2>
+            <p class="team__lead">От десяти комплектов до полного обеспечения школы. Подготовим смету, документы для тендера и логистику до клуба.</p>
+            <ul class="team__list">
+              <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"></use></svg>Оптовые цены и фиксация стоимости на сезон</li>
+              <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"></use></svg>Брендирование экипировки под цвета клуба</li>
+              <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"></use></svg>Тендеры 44-ФЗ / 223-ФЗ, полный пакет документов</li>
+              <li><svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"></use></svg>Персональный менеджер и отсрочка платежа</li>
+            </ul>
+            <div class="team__metrics">
+              <div><strong>10+</strong><span>комплектов — опт</span></div>
+              <div><strong>24 ч</strong><span>на подготовку КП</span></div>
+              <div><strong>40+</strong><span>клубов и школ</span></div>
+            </div>
+          </div>
+
+          <div class="team__form-wrap">
+            <form class="lead-form" id="teamForm">
+              <div class="lead-form__head">
+                <span class="lead-form__tag">КП за 24 часа</span>
+                <h3>Запросить коммерческое предложение</h3>
+                <p>Оставьте контакты — менеджер по работе с клубами свяжется с вами.</p>
+              </div>
+              <div class="field">
+                <label for="teamName">Ваше имя</label>
+                <input id="teamName" name="name" type="text" placeholder="Александр" required autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="teamPhone">Телефон или Telegram</label>
+                <input id="teamPhone" name="phone" type="text" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+              </div>
+              <div class="field">
+                <label for="teamClub">Клуб или школа</label>
+                <input id="teamClub" name="club" type="text" placeholder="ХК «Север», ДЮСШ № 7" required>
+              </div>
+              <div class="field">
+                <label for="teamQty">Количество комплектов</label>
+                <div class="select-wrap">
+                  <select id="teamQty" name="qty" required>
+                    <option value="" selected disabled>Выберите</option>
+                    <option>10–20 комплектов</option>
+                    <option>21–50 комплектов</option>
+                    <option>51–100 комплектов</option>
+                    <option>Более 100 комплектов</option>
+                    <option>Нужна консультация</option>
+                  </select>
+                  <svg class="icon icon--xs" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                </div>
+              </div>
+              <label class="checkbox">
+                <input type="checkbox" required>
+                <span>Согласен на обработку персональных данных</span>
+              </label>
+              <button class="btn btn--primary btn--block" type="submit">Получить предложение <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+              <div class="form-success" hidden>
+                <span class="form-success__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                <strong>Заявка принята</strong>
+                <p>Менеджер свяжется с вами в течение рабочего дня и подготовит КП.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow"><span>07</span> Отзывы</div>
+          <div class="section-head__row">
+            <h2>СЛЫШНО<br><span class="outline">НА ВСЁМ ЛЬДУ</span></h2>
+            <div class="rating-summary">
+              <strong>4,9</strong>
+              <div><span class="stars" aria-label="5 звёзд">★★★★★</span><em>средняя оценка покупателей</em></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review reveal">
+            <span class="stars" aria-label="5 звёзд">★★★★★</span>
+            <blockquote>«Взял BBS SP на сезон. После термоформовки такое чувство, что конёк делали под меня. Держит лёд и не «съедает» ногу на третьем периоде».</blockquote>
+            <footer><span class="avatar">АК</span><div><strong>Алексей К.</strong><span>игрок любительской лиги, Москва</span></div></footer>
+          </article>
+          <article class="review reveal">
+            <span class="stars" aria-label="5 звёзд">★★★★★</span>
+            <blockquote>«Сыну 11 лет, покупали первый серьёзный комплект. Помогли с размером по видеосвязи, всё подошло. Через месяц он уже катался увереннее».</blockquote>
+            <footer><span class="avatar">МС</span><div><strong>Марина С.</strong><span>мама хоккеиста, 2014 г. р.</span></div></footer>
+          </article>
+          <article class="review reveal">
+            <span class="stars" aria-label="5 звёзд">★★★★★</span>
+            <blockquote>«Закупали школу на 60 комплектов. Документы для тендера подготовили быстро, размерную сетку согласовали за два дня. Следующий сезон — снова с СОЮЗом».</blockquote>
+            <footer><span class="avatar">ДВ</span><div><strong>Дмитрий В.</strong><span>администратор ХК «Север»</span></div></footer>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section size" id="size">
+      <div class="container">
+        <div class="size__inner">
+          <div class="size__intro reveal">
+            <div class="eyebrow"><span>08</span> Подбор размера</div>
+            <h2>РАЗМЕР<br><span class="accent">РЕШАЕТ</span></h2>
+            <p>Неправильная посадка убивает скорость, комфорт и уверенность. Пять минут на замер — и экипировка работает на тебя.</p>
+            <div class="size__steps">
+              <div class="step"><span class="step__num">01</span><div><strong>Измерь стопу</strong><p>Встань на лист бумаги, обведи стопу и измерь расстояние от пятки до большого пальца.</p></div></div>
+              <div class="step"><span class="step__num">02</span><div><strong>Сравни с таблицей</strong><p>Для коньков бери размер по стельке, а не по обуви. Полнота Fit 1–3 подбирается отдельно.</p></div></div>
+              <div class="step"><span class="step__num">03</span><div><strong>Проверь посадку</strong><p>Пятка не должна подниматься, пальцы — упираться. Сомневаешься — напиши нам.</p></div></div>
+            </div>
+            <a class="btn btn--ghost" href="#team">Помочь с подбором <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          </div>
+
+          <div class="size-card reveal">
+            <div class="size-card__head">
+              <h3>Таблица размеров</h3>
+              <div class="size-tabs" id="sizeTabs" role="tablist" aria-label="Тип экипировки">
+                <button class="is-active" type="button" role="tab" aria-selected="true" data-size-tab="skates">Коньки</button>
+                <button type="button" role="tab" aria-selected="false" data-size-tab="gloves">Перчатки</button>
+                <button type="button" role="tab" aria-selected="false" data-size-tab="protection">Защита</button>
+              </div>
+            </div>
+            <div class="size-table-wrap">
+              <table class="size-table">
+                <thead id="sizeHead"></thead>
+                <tbody id="sizeBody"></tbody>
+              </table>
+            </div>
+            <p class="size-card__note"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-info"></use></svg>Таблица носит рекомендательный характер. Для точного подбора свяжитесь с менеджером.</p>
+            <div class="size-card__foot">
+              <span>Не нашли свой размер?</span>
+              <a class="link-arrow" href="#team">Напишите нам <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section journal" id="journal">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow"><span>09</span> Журнал</div>
+          <div class="section-head__row">
+            <h2>ЗНАТЬ ИГРУ<br><span class="outline">ИЗНУТРИ</span></h2>
+            <a class="link-arrow section-head__link" href="#journal">Все материалы <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          </div>
+        </div>
+
+        <div class="journal-grid">
+          <a class="journal-card reveal" href="#size">
+            <span class="journal-card__media"><img src="assets/products/skate-bbs-sp-2.jpg" alt="Как выбрать первые хоккейные коньки" loading="lazy"><em>Гид</em></span>
+            <span class="journal-card__body">
+              <span class="journal-card__meta"><span>Подбор</span><span>6 мин чтения</span></span>
+              <strong>Первые коньки: как выбрать и не переплатить</strong>
+              <span class="journal-card__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            </span>
+          </a>
+          <a class="journal-card reveal" href="#bbs-sp">
+            <span class="journal-card__media"><img src="assets/products/stick-hitch-2x.jpg" alt="Клюшка HITCH 2X PRO" loading="lazy"><em>Технологии</em></span>
+            <span class="journal-card__body">
+              <span class="journal-card__meta"><span>BBS SP</span><span>4 мин чтения</span></span>
+              <strong>Почему топовые игроки выбирают СОЮЗ</strong>
+              <span class="journal-card__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            </span>
+          </a>
+          <a class="journal-card reveal" href="#team">
+            <span class="journal-card__media"><img src="assets/products/helmet-bbs1.jpg" alt="Шлем СОЮЗ BBS1" loading="lazy"><em>Командам</em></span>
+            <span class="journal-card__body">
+              <span class="journal-card__meta"><span>Закупки</span><span>8 мин чтения</span></span>
+              <strong>Тендерный сезон: как закупить команду без ошибок</strong>
+              <span class="journal-card__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="container faq__inner">
+        <div class="faq__intro reveal">
+          <div class="eyebrow"><span>10</span> Вопросы</div>
+          <h2>КОРОТКО<br><span class="accent">О ВАЖНОМ</span></h2>
+          <p>Не нашли ответ? Напишите в Telegram или позвоните — отвечаем в течение рабочего дня.</p>
+          <div class="faq__contacts">
+            <a href="tel:+79963676292"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-phone"></use></svg>+7 (996) 367-62-92</a>
+            <a href="https://t.me/SOYUZofficial" target="_blank" rel="noopener"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-send"></use></svg>@SOYUZofficial</a>
+          </div>
+        </div>
+
+        <div class="faq__list reveal">
+          <div class="faq__item is-open">
+            <button class="faq__q" type="button" aria-expanded="true"><span>Как понять, какой размер коньков мне нужен?</span><i></i></button>
+            <div class="faq__a"><div><p>Измерьте длину стопы в сантиметрах и сравните с таблицей в разделе «Подбор размера». Для коньков ориентируйтесь на стельку, а не на размер обуви. Если значение пограничное — берите меньший размер: ботинок разнашивается после термоформовки. Всегда можно написать нам и получить консультацию.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false"><span>Есть ли доставка по России и примерка?</span><i></i></button>
+            <div class="faq__a"><div><p>Да. Доставляем по всей России: Москва — 1–2 дня, регионы — 2–7 дней. По Москве доступна примерка перед покупкой. Бесплатная доставка при заказе от 15 000 ₽. Международная отправка обсуждается индивидуально.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false"><span>Какая гарантия на экипировку СОЮЗ?</span><i></i></button>
+            <div class="faq__a"><div><p>На всю экипировку действует гарантия 3 года от производственного брака. Расходные материалы — лезвия, шнурки, тэйпы — под гарантию не попадают. Для возврата сохраните чек и оригинальную упаковку.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false"><span>Можно ли вернуть товар, если размер не подошёл?</span><i></i></button>
+            <div class="faq__a"><div><p>Да, в течение 30 дней при сохранении товарного вида и упаковки. Коньки не должны быть использованы на льду, лезвия — установлены. Мы поможем с обменом размера или вернём деньги.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false"><span>Работаете с клубами, школами и тендерами?</span><i></i></button>
+            <div class="faq__a"><div><p>Да. Опт начинается от 10 комплектов. Готовим коммерческое предложение, счёт, договор и полный пакет документов для тендеров 44-ФЗ / 223-ФЗ. Возможно брендирование под цвета клуба и отсрочка платежа.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false"><span>Как ухаживать за коньками и защитой?</span><i></i></button>
+            <div class="faq__a"><div><p>После каждой игры просушивайте экипировку при комнатной температуре, вынимайте стельки и лезвия. Не сушите на радиаторе. Перед сезоном проверяйте крепление стаканов и состояние лезвий. Для защиты используйте чехлы и сумку с вентиляцией.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta">
+      <div class="container">
+        <div class="cta__panel reveal">
+          <span class="cta__ghost" aria-hidden="true">СОЮЗ</span>
+          <span class="cta__glow" aria-hidden="true"></span>
+          <div class="cta__content">
+            <span class="cta__eyebrow"><i class="pulse"></i>−10% на первый заказ</span>
+            <h2>ТВОЙ СЛЕДУЮЩИЙ ШАГ —<br><span class="accent">НА ЛЁД</span></h2>
+            <p>Подпишись на письма СОЮЗ: гайды по подбору, разборы моделей и закрытые дропы. Скидка 10% придёт на почту сразу.</p>
+            <form class="subscribe" id="subscribeForm">
+              <label class="sr-only" for="subscribeEmail">Email</label>
+              <input id="subscribeEmail" type="email" placeholder="Твой email" required autocomplete="email">
+              <button class="btn btn--primary" type="submit">Получить −10% <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+            </form>
+            <div class="form-success form-success--inline" hidden>
+              <span class="form-success__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+              <p>Готово! Проверь почту — скидка уже там.</p>
+            </div>
+            <span class="cta__note">Без спама. Отписка в один клик.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="logo logo--footer" href="#top" aria-label="SOYUZ BC — на главную">
+            <img class="logo__img" src="assets/logo-soyuz.svg" alt="" width="477" height="128">
+          </a>
+          <p>Экипировка, которая играет за тебя. Коньки, клюшки и защита для профессионалов, юниоров и команд. Проверено на льду КХЛ и ВХЛ.</p>
+          <div class="footer__socials">
+            <a href="https://t.me/SOYUZofficial" target="_blank" rel="noopener" aria-label="Telegram: TG">TG</a>
+            <a href="https://vk.com/soyuzbc_official" target="_blank" rel="noopener" aria-label="ВКонтакте: VK">VK</a>
+            <a href="https://www.instagram.com/soyuzbc_official" target="_blank" rel="noopener" aria-label="Instagram: IG">IG</a>
+          </div>
+        </div>
+        <div class="footer__col">
+          <span class="footer__title">Каталог</span>
+          <a href="#new" data-jump="skates">Коньки</a>
+          <a href="#new" data-jump="sticks">Клюшки</a>
+          <a href="#new" data-jump="protection">Защита</a>
+          <a href="#new" data-jump="helmets">Шлемы</a>
+          <a href="#new" data-jump="accessories">Аксессуары</a>
+        </div>
+        <div class="footer__col">
+          <span class="footer__title">Покупателям</span>
+          <a href="#size">Подбор размера</a>
+          <a href="#faq">Доставка и возврат</a>
+          <a href="#faq">Гарантия</a>
+          <a href="#team">Опт и тендеры</a>
+          <a href="#journal">Журнал</a>
+        </div>
+        <div class="footer__col footer__col--contacts">
+          <span class="footer__title">Контакты</span>
+          <a href="tel:+79963676292"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-phone"></use></svg>+7 (996) 367-62-92</a>
+          <a href="mailto:info@soyuz-hockey.com"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-mail"></use></svg>info@soyuz-hockey.com</a>
+          <span><svg class="icon icon--xs" aria-hidden="true"><use href="#i-pin"></use></svg>Москва, 73-й км МКАД, д. 7</span>
+          <span><svg class="icon icon--xs" aria-hidden="true"><use href="#i-clock"></use></svg>Пн–Сб, 10:00–19:00</span>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 СОЮЗ HOCKEY. Все права защищены.</span>
+        <div class="footer__pay"><span>МИР</span><span>Visa</span><span>Mastercard</span><span>СБП</span></div>
+        <div class="footer__legal"><a href="#faq">Политика конфиденциальности</a><a href="#faq">Обработка данных</a></div>
+      </div>
+      <p class="footer__disclaimer">Дизайн-концепт интернет-магазина. Изображения и товарные наименования принадлежат бренду SOYUZ BC. Отзывы и маркетинговые показатели — демонстрационные.</p>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="drawer cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Корзина">
+    <div class="drawer__head">
+      <h2>Корзина <span class="drawer__count" id="cartDrawerCount">0</span></h2>
+      <button class="icon-btn" type="button" data-close aria-label="Закрыть корзину"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="cart-progress">
+      <div class="cart-progress__text"><span id="cartProgressText">До бесплатной доставки — 15 000 ₽</span><span id="cartProgressValue">0%</span></div>
+      <div class="cart-progress__bar"><i id="cartProgressBar"></i></div>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-empty" id="cartEmpty">
+      <span class="cart-empty__icon"><svg class="icon" aria-hidden="true"><use href="#i-bag"></use></svg></span>
+      <strong>Пока пусто</strong>
+      <p>Самое время выбрать экипировку своего уровня.</p>
+      <a class="btn btn--primary" href="#new" data-close>Перейти в каталог <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div>
+    <div class="drawer__foot" id="cartFoot">
+      <div class="cart-row"><span>Товары</span><strong id="cartSubtotal">0 ₽</strong></div>
+      <div class="cart-row"><span>Доставка</span><strong id="cartShipping">—</strong></div>
+      <div class="cart-total"><span>Итого</span><strong id="cartTotal">0 ₽</strong></div>
+      <button class="btn btn--primary btn--block" id="checkoutBtn" type="button">Оформить заказ <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+      <p class="cart-note">Оплата при получении или онлайн. Примерка и возврат 30 дней.</p>
+    </div>
+  </aside>
+
+  <aside class="mobile-menu" id="mobileMenu" aria-hidden="true" aria-label="Мобильное меню">
+    <div class="mobile-menu__head">
+      <a class="logo" href="#top" data-close aria-label="SOYUZ BC — на главную">
+        <img class="logo__img" src="assets/logo-soyuz.svg" alt="" width="477" height="128">
+      </a>
+      <button class="icon-btn" type="button" data-close aria-label="Закрыть меню"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <nav class="mobile-menu__nav" aria-label="Мобильная навигация">
+      <a href="#new" data-close>Новинки <span>12</span></a>
+      <a href="#catalog" data-close>Каталог <span>05</span></a>
+      <a href="#bbs-sp" data-close>BBS SP <span>PRO</span></a>
+      <a href="#team" data-close>Командам <span>OPT</span></a>
+      <a href="#size" data-close>Подбор размера <span>FIT</span></a>
+      <a href="#journal" data-close>Журнал <span>09</span></a>
+    </nav>
+    <div class="mobile-menu__cats">
+      <span class="mobile-menu__label">Быстрый переход</span>
+      <div>
+        <a href="#new" data-jump="skates" data-close>Коньки</a>
+        <a href="#new" data-jump="sticks" data-close>Клюшки</a>
+        <a href="#new" data-jump="protection" data-close>Защита</a>
+        <a href="#new" data-jump="helmets" data-close>Шлемы</a>
+        <a href="#new" data-jump="accessories" data-close>Аксессуары</a>
+      </div>
+    </div>
+    <div class="mobile-menu__foot">
+      <a href="tel:+79963676292"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-phone"></use></svg>+7 (996) 367-62-92</a>
+      <a href="https://t.me/SOYUZofficial" target="_blank" rel="noopener"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-send"></use></svg>@SOYUZofficial</a>
+      <button class="btn btn--primary btn--block" type="button" data-close>Вернуться на сайт</button>
+    </div>
+  </aside>
+
+  <div class="search-modal" id="searchModal" aria-hidden="true" role="dialog" aria-label="Поиск по товарам">
+    <div class="search-modal__bar">
+      <div class="container search-modal__inner">
+        <svg class="icon search-modal__icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input id="searchInput" type="search" placeholder="Найти коньки, клюшку, защиту…" autocomplete="off" aria-label="Поисковый запрос">
+        <button class="icon-btn" type="button" data-close aria-label="Закрыть поиск"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+    </div>
+    <div class="container search-modal__body">
+      <div class="search-popular" id="searchPopular">
+        <span>Популярное:</span>
+        <button type="button" data-query="коньки">коньки</button>
+        <button type="button" data-query="клюшка">клюшки</button>
+        <button type="button" data-query="шлем">шлемы</button>
+        <button type="button" data-query="защита">защита</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <div class="quick-modal" id="quickModal" aria-hidden="true" role="dialog" aria-label="Карточка товара">
+    <button class="quick-modal__close icon-btn" type="button" data-close aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    <div class="quick-modal__inner" id="quickContent"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+    <span id="toastText">Добавлено в корзину</span>
+  </div>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Наверх"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 14H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m4 15 11-11 5 5L9 20l-5-5Z"/><path d="m8 11 2 2M11 8l2 2M14 5l2 2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 5-2 1.5a14 14 0 0 0 5.5 5.5L16 13l5 1.5v3A2.5 2.5 0 0 1 18.5 20 16.5 16.5 0 0 1 4 5.5 2.5 2.5 0 0 1 6.5 3Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1L12 2Z"/></symbol>
+    <symbol id="i-carbon" viewBox="0 0 24 24"><path d="m12 2 8.5 5v10L12 22l-8.5-5V7L12 2Z"/><path d="m12 7 4 2.3v4.4l-4 2.3-4-2.3V9.3L12 7Z"/></symbol>
+    <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M10 13.5V5a2 2 0 1 1 4 0v8.5a4 4 0 1 1-4 0Z"/><path d="M12 8v6"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2s6.5 7 6.5 12a6.5 6.5 0 1 1-13 0C5.5 9 12 2 12 2Z"/><path d="M9.5 15a3 3 0 0 0 2.5 2.5"/></symbol>
+    <symbol id="i-memory" viewBox="0 0 24 24"><path d="M4 8.5C4 6.6 5.6 5 7.5 5S11 6.6 11 8.5 9.4 12 7.5 12 4 10.4 4 8.5Z"/><path d="M13 15.5c0-1.9 1.6-3.5 3.5-3.5S20 13.6 20 15.5 18.4 19 16.5 19 13 17.4 13 15.5Z"/><path d="M14 5h5v5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.4 8.7-8 11-4.6-2.3-8-6-8-11V5l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2"/><path d="M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 3 4.6V20"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  </svg>
+
+  <script src="script.js" defer></script>
+
+</body>
+</html>
