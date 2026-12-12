@@ -8,7 +8,7 @@
   const PRODUCTS = [
     {
       id: 'skate-bbs-sp', name: 'Коньки BBS SP', category: 'skates', cat: 'Коньки', price: 57900,
-      image: 'assets/products/skate-bbs-sp.jpg', badge: 'PRO', badgeType: 'red', rating: '4.9', popular: 1,
+      image: 'assets/products/skate-bbs-sp.webp', badge: 'PRO', badgeType: 'red', rating: '4.9', popular: 1,
       spec: 'UHMWPEF + карбон · 980 г',
       desc: 'Флагманская модель. Композитный ботинок с карбоном, термоформовка за 3 минуты, съёмный язык и премиальные лезвия SOYUZ BC PRO в комплекте.',
       specs: { 'Уровень': 'PRO / TOP', 'Вес': '~ 980 г', 'Материал': 'UHMWPEF + карбон', 'Лезвия': 'SOYUZ BC PRO' },
@@ -17,7 +17,7 @@
     },
     {
       id: 'skate-bbs1-sr', name: 'Коньки BBS1 SR', category: 'skates', cat: 'Коньки', price: 46990,
-      image: 'assets/products/skate-bbs1-sr.jpg', badge: 'NEW', badgeType: 'red', rating: '4.8', popular: 2,
+      image: 'assets/products/skate-bbs1-sr.webp', badge: 'NEW', badgeType: 'red', rating: '4.8', popular: 2,
       spec: 'Композит + карбон · жёсткость 195',
       desc: 'Коньки для профессионалов: композитный ботинок с карбоновым волокном, лайнер Polygiene, Memory Foam и полностью термоформуемая посадка.',
       specs: { 'Уровень': 'PRO', 'Жёсткость': '195', 'Подкладка': 'Polygiene', 'Термоформовка': '3 мин / 70–80 °C' },
@@ -26,7 +26,7 @@
     },
     {
       id: 'skate-bbs-sp-int', name: 'Коньки BBS SP INT', category: 'skates', cat: 'Коньки', price: 39900,
-      image: 'assets/products/skate-bbs-sp-int.jpg', badge: 'INT', badgeType: '', rating: '4.8', popular: 3,
+      image: 'assets/products/skate-bbs-sp-int.webp', badge: 'INT', badgeType: '', rating: '4.8', popular: 3,
       spec: 'PRO-посадка · Intermediate',
       desc: 'Та же геометрия и характер, что у флагмана, в размерах Intermediate. Быстрый разгон, плотная пятка и стабильность на виражах.',
       specs: { 'Уровень': 'PRO / INT', 'Материал': 'Композит + карбон', 'Посадка': 'Fit 1–3', 'Лезвия': 'SOYUZ BC' },
@@ -35,7 +35,7 @@
     },
     {
       id: 'stick-hitch-2x', name: 'Клюшка HITCH 2X PRO', category: 'sticks', cat: 'Клюшки', price: 21990,
-      image: 'assets/products/stick-hitch-2x.jpg', badge: 'ХИТ', badgeType: 'red', rating: '4.9', popular: 4,
+      image: 'assets/products/stick-hitch-2x.webp', badge: 'ХИТ', badgeType: 'red', rating: '4.9', popular: 4,
       spec: '18K карбон · 75 / 85 / 95 flex',
       desc: 'Универсальная PRO-клюшка с 18K карбоном. Сбалансированный кик, быстрый релиз и контроль шайбы на любом расстоянии.',
       specs: { 'Материал': '18K карбон', 'Flex': '75 / 85 / 95', 'Кик': 'Mid', 'Вес': '~ 395 г' },
@@ -44,7 +44,7 @@
     },
     {
       id: 'stick-hit-ultra', name: 'Клюшка HIT ULTRA 2 PRO', category: 'sticks', cat: 'Клюшки', price: 21990,
-      image: 'assets/products/stick-hit-ultra.jpg', badge: 'PRO', badgeType: '', rating: '4.8', popular: 5,
+      image: 'assets/products/stick-hit-ultra.webp', badge: 'PRO', badgeType: '', rating: '4.8', popular: 5,
       spec: '18K карбон · низкий кик',
       desc: 'Низкий кик для быстрого броска с кисти. Жёсткая нижняя часть пера отдаёт энергию мгновенно — идеально для игры в касание.',
       specs: { 'Материал': '18K карбон', 'Flex': '75 / 85 / 95', 'Кик': 'Low', 'Вес': '~ 390 г' },
@@ -53,7 +53,7 @@
     },
     {
       id: 'stick-ace-2s', name: 'Клюшка ACE 2S PRO', category: 'sticks', cat: 'Клюшки', price: 21990,
-      image: 'assets/products/stick-ace-2s.jpg', badge: 'NEW', badgeType: 'red', rating: '4.8', popular: 6,
+      image: 'assets/products/stick-ace-2s.webp', badge: 'NEW', badgeType: 'red', rating: '4.8', popular: 6,
       spec: '18K карбон · высокий кик',
       desc: 'Высокий кик для мощного щелчка. Усиленная зона пера и сбалансированный вес помогают держать бросок под контролем.',
       specs: { 'Материал': '18K карбон', 'Flex': '75 / 85 / 95', 'Кик': 'High', 'Вес': '~ 400 г' },
@@ -62,7 +62,7 @@
     },
     {
       id: 'chest-bbs1', name: 'Нагрудник BBS1 PRO', category: 'protection', cat: 'Защита', price: 15990,
-      image: 'assets/products/chest-bbs1.jpg', badge: 'PRO', badgeType: '', rating: '4.9', popular: 7,
+      image: 'assets/products/chest-bbs1.webp', badge: 'PRO', badgeType: '', rating: '4.9', popular: 7,
       spec: 'Сегментная защита · SR',
       desc: 'Подвижные защитные сегменты закрывают грудь, плечи и спину, не сковывая движение. Съёмный ворот и регулировка по корпусу.',
       specs: { 'Уровень': 'PRO', 'Защита': 'Сегментная', 'Посадка': 'Регулируемая', 'Ворот': 'Съёмный' },
@@ -71,7 +71,7 @@
     },
     {
       id: 'shin-bbs1', name: 'Щитки BBS1 PRO', category: 'protection', cat: 'Защита', price: 15490,
-      image: 'assets/products/shin-bbs1.jpg', badge: 'PRO', badgeType: '', rating: '4.8', popular: 8,
+      image: 'assets/products/shin-bbs1.webp', badge: 'PRO', badgeType: '', rating: '4.8', popular: 8,
       spec: 'Двухсекционные · SR',
       desc: 'Двухсекционная конструкция повторяет движение колена. Жёсткая чашка и мягкие вставки распределяют нагрузку при столкновениях.',
       specs: { 'Уровень': 'PRO', 'Конструкция': 'Двухсекционная', 'Размеры': '13–16"', 'Фиксация': 'Двойная' },
@@ -80,7 +80,7 @@
     },
     {
       id: 'pants-bbs1', name: 'Шорты BBS1 PRO', category: 'protection', cat: 'Защита', price: 19990,
-      image: 'assets/products/pants-bbs1.jpg', badge: 'PRO', badgeType: 'red', rating: '4.9', popular: 9,
+      image: 'assets/products/pants-bbs1.webp', badge: 'PRO', badgeType: 'red', rating: '4.9', popular: 9,
       spec: 'Компрессионная посадка · SR',
       desc: 'Плотная компрессионная посадка, усиленная защита бедра и поясницы. Дышащие панели не дают перегреваться на длинных сменах.',
       specs: { 'Уровень': 'PRO', 'Посадка': 'Компрессионная', 'Пояс': 'Регулируемый', 'Вентиляция': 'Дышащие панели' },
@@ -89,7 +89,7 @@
     },
     {
       id: 'gloves-grit', name: 'Перчатки GRIT', category: 'protection', cat: 'Защита', price: 16900,
-      image: 'assets/products/gloves-grit.png', badge: 'PRO', badgeType: '', rating: '4.8', popular: 10,
+      image: 'assets/products/gloves-grit.webp', badge: 'PRO', badgeType: '', rating: '4.8', popular: 10,
       spec: 'PRO · 13–15"',
       desc: 'Перчатки с анатомической посадкой и подвижной защитой пальцев. Ладонь из мягкой кожи даёт точный контроль клюшки.',
       specs: { 'Уровень': 'PRO', 'Размеры': '13 / 14 / 15"', 'Ладонь': 'Мягкая кожа', 'Защита': 'Подвижные сегменты' },
@@ -98,7 +98,7 @@
     },
     {
       id: 'helmet-bbs-sp', name: 'Шлем BBS SP', category: 'helmets', cat: 'Шлемы', price: 19990,
-      image: 'assets/products/helmet-bbs-sp.jpg', badge: 'PRO', badgeType: 'red', rating: '4.9', popular: 11,
+      image: 'assets/products/helmet-bbs-sp.webp', badge: 'PRO', badgeType: 'red', rating: '4.9', popular: 11,
       spec: 'PRO · регулировка 360°',
       desc: 'Флагманский шлем с системой регулировки 360°, усиленной защитой затылка и съёмной подкладкой. Лёгкий и сбалансированный.',
       specs: { 'Уровень': 'PRO', 'Регулировка': '360°', 'Подкладка': 'Съёмная', 'Защита': 'Усиленный затылок' },
@@ -107,7 +107,7 @@
     },
     {
       id: 'helmet-bbs1', name: 'Шлем BBS1 SR', category: 'helmets', cat: 'Шлемы', price: 21490,
-      image: 'assets/products/helmet-bbs1.jpg', badge: 'NEW', badgeType: '', rating: '4.8', popular: 12,
+      image: 'assets/products/helmet-bbs1.webp', badge: 'NEW', badgeType: '', rating: '4.8', popular: 12,
       spec: 'SR · двойная защита',
       desc: 'Двойной слой защиты и удобная подкладка на весь сезон. Регулировка по обхвату и вентиляция для интенсивной игры.',
       specs: { 'Уровень': 'SR', 'Защита': 'Двойной слой', 'Вентиляция': 'Да', 'Регулировка': 'По обхвату' },
@@ -116,7 +116,7 @@
     },
     {
       id: 'elbow-bbs1', name: 'Налокотники BBS1 PRO', category: 'protection', cat: 'Защита', price: 11490,
-      image: 'assets/products/elbow-bbs1.jpg', badge: '', badgeType: '', rating: '4.8', popular: 13,
+      image: 'assets/products/elbow-bbs1.webp', badge: '', badgeType: '', rating: '4.8', popular: 13,
       spec: 'Сегментные чашки · SR',
       desc: 'Сегментные чашки закрывают локоть и предплечье при падениях и силовой борьбе. Мягкая внутренняя подкладка исключает натирание.',
       specs: { 'Уровень': 'PRO', 'Конструкция': 'Сегментная', 'Фиксация': 'Двойная', 'Размеры': 'S–XL' },
@@ -125,7 +125,7 @@
     },
     {
       id: 'bag-bbs1', name: 'Баул BBS1 PRO', category: 'accessories', cat: 'Аксессуары', price: 16990,
-      image: 'assets/products/bag-bbs1.jpg', badge: '', badgeType: '', rating: '4.9', popular: 14,
+      image: 'assets/products/bag-bbs1.webp', badge: '', badgeType: '', rating: '4.9', popular: 14,
       spec: '90 л · колёса и вентиляция',
       desc: 'Вместительный баул на 90 литров с усиленным дном, колёсами и вентиляционными отсеками. Всё снаряжение — в одном месте.',
       specs: { 'Объём': '90 л', 'Дно': 'Усиленное', 'Колёса': 'Да', 'Вентиляция': 'Да' },
@@ -134,7 +134,7 @@
     },
     {
       id: 'blades-pro-white', name: 'Лезвия PRO WHITE', category: 'accessories', cat: 'Аксессуары', price: 7390,
-      image: 'assets/products/blades.jpg', badge: '', badgeType: '', rating: '4.8', popular: 15,
+      image: 'assets/products/blades.webp', badge: '', badgeType: '', rating: '4.8', popular: 15,
       spec: 'Пара · 280 / 288 / 296',
       desc: 'Высоколегированные лезвия с углеродистым покрытием. Отличное скольжение, устойчивость к коррозии и предсказуемая кромка.',
       specs: { 'Комплект': 'Пара', 'Размеры': '280 / 288 / 296', 'Покрытие': 'Углеродистое', 'Стакан': 'SOYUZ BC' },
@@ -143,7 +143,7 @@
     },
     {
       id: 'puck-soyuz', name: 'Шайба SOYUZ', category: 'accessories', cat: 'Аксессуары', price: 490,
-      image: 'assets/products/puck.png', badge: '', badgeType: '', rating: '4.9', popular: 16,
+      image: 'assets/products/puck.webp', badge: '', badgeType: '', rating: '4.9', popular: 16,
       spec: '170 г · стандарт',
       desc: 'Стандартная тренировочная шайба 170 г с фирменным логотипом. Плотная резина держит форму на льду и на асфальте.',
       specs: { 'Вес': '170 г', 'Диаметр': '76 мм', 'Материал': 'Резина', 'Назначение': 'Тренировки' },
@@ -152,7 +152,7 @@
     },
     {
       id: 'board-tactical', name: 'Тактическая доска', category: 'accessories', cat: 'Аксессуары', price: 3990,
-      image: 'assets/products/tactical-board.png', badge: '', badgeType: '', rating: '4.7', popular: 17,
+      image: 'assets/products/tactical-board.webp', badge: '', badgeType: '', rating: '4.7', popular: 17,
       spec: '60 × 90 см · маркер',
       desc: 'Двусторонняя тактическая доска для разбора игры. Гладкая поверхность, удобная ручка и маркер в комплекте.',
       specs: { 'Размер': '60 × 90 см', 'Стороны': 'Две', 'Маркер': 'В комплекте', 'Материал': 'Ламинированный картон' },
@@ -161,7 +161,7 @@
     },
     {
       id: 'neckguard-pro', name: 'Защита шеи BBS1 PRO', category: 'accessories', cat: 'Аксессуары', price: 4990,
-      image: 'assets/products/neckguard-pro.png', badge: '', badgeType: '', rating: '4.9', popular: 18,
+      image: 'assets/products/neckguard-pro.webp', badge: '', badgeType: '', rating: '4.9', popular: 18,
       spec: 'Кевлар · SR / JR',
       desc: 'Защита шеи и ключицы с кевларовой вставкой. Мягкая окантовка не натирает, а регулируемая застёжка держит защиту на месте.',
       specs: { 'Материал': 'Кевлар', 'Размеры': 'SR / JR', 'Застёжка': 'Регулируемая', 'Уход': 'Ручная стирка' },
